@@ -1,113 +1,42 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Happy Birthday, ANU</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-html{scroll-behavior:smooth}
-body{margin:0;background:#f3eadc;color:#43342a;font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.7;text-align:center}
-/* faint wine and birthday cakes */
-body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;opacity:.12;background:url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><text x='20' y='60' font-size='42'>🍷</text><text x='130' y='170' font-size='42'>🎂</text></svg>")}
-nav{position:sticky;top:0;z-index:5;background:#fbf6ee;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
-nav a{color:#43342a;text-decoration:none;font-weight:700}
-h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 20px}
-h1{font-size:clamp(2.6rem,9vw,5.5rem)}
-h2{font-size:clamp(1.8rem,5vw,3rem)}
-.part{padding:clamp(56px,9vw,100px) 20px}
-.alt{background:#e8dac5}
-.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.btn{display:inline-block;background:#7a5a43;color:#fff;border:0;border-radius:99px;padding:13px 28px;font:700 1rem "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none}
-.box{max-width:640px;margin:0 auto;background:#fbf6ee;border-radius:18px;padding:28px;white-space:pre-line}
-.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;max-width:900px;margin:0 auto}
-.time{background:#fbf6ee;border-radius:14px;padding:16px;min-width:90px}
-.time b{display:block;font:600 2.2rem Fraunces,serif}
-.card{width:min(100%,270px);background:#fbf6ee;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgb(90 65 40/.15)}
-summary{cursor:pointer;font:600 1.4rem Fraunces,serif}
-.card img,.card video{width:100%;border-radius:10px}
-.big{max-width:420px;margin:0 auto;background:#fbf6ee;padding:12px;border-radius:14px}
-.big img{display:block;width:100%;border-radius:8px}
-#surprise{margin-top:24px}
+body,#intro{background:repeating-linear-gradient(90deg,#f3eadc 0 70px,#ecdfcb 70px 140px)}
+.part{background:transparent}
+.alt{background:rgb(190 160 120/.18)}
+h1,h2{color:#7d1f33}
+.btn{background:#7d1f33}
+#intro{position:fixed;inset:0;z-index:10;overflow:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;align-content:center;gap:40px;padding:30px 16px}
+#intro[hidden]{display:none}
+#intro h1{font:400 clamp(3rem,9vw,5rem)/1.2 "Great Vibes",cursive;margin:0}
+.words{max-width:460px}
+.no{background:#43342a;margin-left:10px;transition:translate .2s}
+.polas{display:flex;justify-content:center}
+.pola{position:relative;width:min(42vw,220px);background:#fff;padding:9px 9px 34px;box-shadow:0 10px 24px rgb(70 40 20/.25);rotate:-6deg;font:1.4rem "Great Vibes",cursive}
+.pola+.pola{rotate:6deg;margin-left:-14px;translate:0 26px}
+.pola::before{content:"📎";position:absolute;top:-18px;left:45%;font-size:1.8rem}
+.pola img,.pola div{width:100%;height:min(52vw,250px);object-fit:cover;display:grid;place-items:center;background:#d9c6aa;font:1rem sans-serif}
+.kiss{position:absolute;right:-8px;bottom:6px;font-size:2.4rem}
 </style>
-</head>
-<body>
-<nav><a href="#home">Kick-off</a><a href="#message">Love note</a><a href="#story">Our story</a><a href="#gallery">Highlights</a><a href="#wishes">Wishes</a><a href="#gift">Surprise</a></nav>
-
-<header class="part hero" id="home">
-  <h1>Happy Birthday, ANU 💙</h1>
-  <p>Chelsea may have your heart on match day, but I'm claiming it today.</p>
-  <a class="btn" href="#message">Kick off</a>
-  <p><button class="btn" id="music" type="button">Play music</button></p>
-</header>
-
-<section class="part alt"><h2>Countdown to kick-off</h2><div class="row" id="count"></div></section>
-<section class="part" id="message"><h2>A love note (no VAR needed)</h2><div class="box" id="letter"></div></section>
-<section class="part alt" id="story"><h2>Our story, the best season yet</h2><div class="row" id="moments"></div></section>
-<section class="part" id="gallery"><h2>Match highlight</h2><div class="big" id="photo"></div></section>
-<section class="part alt" id="wishes"><h2>Birthday Wishes From Your Favourite People</h2><p>Tap a name to open the wish.</p><div class="row" id="friends"></div></section>
-<section class="part" id="gift"><h2>Stoppage time</h2>
-  <button class="btn" type="button" id="open">Tap for your surprise</button>
-  <div class="box" id="surprise" hidden></div>
-</section>
-
+<div id="intro">
+  <div class="words">
+    <h1>Happy Birthday, ANU</h1>
+    <p id="ask">I have a surprise for you! Would you like to see it?</p>
+    <button class="btn" type="button" id="yes">Yes, please!</button>
+    <button class="btn no" type="button" id="no">Nope!</button>
+  </div>
+  <div class="polas">
+    <div class="pola"><img src="anu.jpg" alt="ANU" onerror="this.outerHTML='<div>anu.jpg</div>'">My favourite</div>
+    <div class="pola"><img src="anu2.jpg" alt="ANU" onerror="this.outerHTML='<div>anu2.jpg</div>'">I love you!<span class="kiss">💋</span></div>
+  </div>
+</div>
 <script>
-/* ===== CHANGE YOUR DETAILS HERE ===== */
-const site = {
-  birthday: "",            // like "2027-01-15" (year-month-day)
-  letter: `Happy birthday, ANU!\n\nI know Chelsea can test your patience, so here's something that's always on your side: me.\n\nYou're my favourite notification, my best hug and the only person I'd share my snacks with (some of them). I love you today, tomorrow and through every extra time.`,
-  story: [
-    ["The first whistle", "The first day I talked to you. I had no idea that one conversation would become my favourite story."],
-    ["Top moment", "Every single time I get to talk to you. No replay needed, I want it live."],
-    ["Full time? Never", "I'm not going anywhere. You're stuck with me, ANU."]
-  ],
-  photo: "anu.jpg",
-  music: "music.mp3",
-  surprise: `GOAL! 💙 You've won a lifetime supply of kisses. No refunds, no transfers.`,
-  friends: [
-    { name: "FEMIGHT", message: `Happy birthday, ANU! May your year be full of wins and good vibes.`, picture: "", video: "" },
-    { name: "B.J", message: `Happy birthday, ANU! More life, more money and more reasons to celebrate.`, picture: "", video: "" },
-    { name: "QUDUS", message: `Happy birthday, ANU! Enjoy your day. The cake had better reach me.`, picture: "", video: "" }
-  ]
-};
-/* ===== NO NEED TO CHANGE BELOW ===== */
-const $ = id => document.getElementById(id);
-const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
-$("letter").textContent = site.letter;
-$("surprise").textContent = site.surprise;
-site.story.forEach(([title, text]) => {
-  const card = el("div", "", "card");
-  card.append(el("h3", title), el("p", text)); $("moments").append(card);
-});
-const main = el("img");
-main.src = site.photo; main.alt = "ANU";
-main.onerror = () => main.replaceWith(el("p", "Add your favourite picture as " + site.photo));
-$("photo").append(main);
-site.friends.forEach(f => {
-  const card = el("details", "", "card");
-  card.append(el("summary", f.name), el("p", f.message));
-  if (f.picture) { const i = el("img"); i.src = f.picture; i.alt = f.name; card.append(i); }
-  if (f.video) { const v = el("video"); v.src = f.video; v.controls = true; v.playsInline = true; card.append(v); }
-  $("friends").append(card);
-});
-function tick() {
-  const box = $("count");
-  if (!site.birthday) return box.replaceChildren(el("p", "The big day is coming soon."));
-  const left = new Date(site.birthday + "T00:00:00") - new Date();
-  if (left <= 0) return box.replaceChildren(el("p", "It's your day, ANU! 🎉"));
-  const s = Math.floor(left / 1000);
-  box.replaceChildren(...[["Days", s / 86400], ["Hours", s / 3600 % 24], ["Minutes", s / 60 % 60], ["Seconds", s % 60]].map(([label, n]) => {
-    const t = el("div", "", "time"); t.append(el("b", Math.floor(n)), label); return t;
-  }));
-}
-tick(); setInterval(tick, 1000);
-const song = new Audio(site.music); song.loop = true;
-$("music").onclick = () => {
-  if (!song.paused) { song.pause(); $("music").textContent = "Play music"; return; }
-  song.play().then(() => $("music").textContent = "Pause music")
-    .catch(() => $("music").textContent = "Add music.mp3 first");
-};
-$("open").onclick = () => { $("surprise").hidden = false; };
+(() => {
+  const lines = ["Ehn? Try again, ANU 😏", "VAR says that answer is offside!", "Even Chelsea would say yes 💙", "Okay, just press Yes, my love 🍷"];
+  let n = 0;
+  document.getElementById("yes").onclick = () => { document.getElementById("intro").hidden = true; scrollTo(0, 0); };
+  document.getElementById("no").onclick = e => {
+    document.getElementById("ask").textContent = lines[n++ % lines.length];
+    e.target.style.translate = (n % 2 ? "30px 12px" : "-20px -6px");
+  };
+})();
 </script>
-</body>
-</html>
