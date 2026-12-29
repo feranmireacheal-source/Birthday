@@ -36,8 +36,24 @@ audio{max-width:100%}
 </style>
 </head>
 <body>
-<button id="envelope" type="button"><b>💌</b>For ANU's eyes only<small>Tap to open</small></button>
-
+<style>
+#envelope { overflow: auto; padding: 0; background: #f4ead5; font-family: "Cormorant Garamond", serif; }
+#envelope .invite { display: block; box-sizing: border-box; width: min(90vw, 380px); margin: auto; padding: 38px 22px; background: #fffdf8; color: #52664a; border: 2px solid #c9ab6e; outline: 1px solid #c9ab6e; outline-offset: -10px; border-radius: 180px 180px 12px 12px; box-shadow: 0 20px 50px rgb(90 75 40 / .3); }
+#envelope .invite span { display: block; margin: 8px 0; }
+#envelope .small { font: 500 .72rem Montserrat, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+#envelope .name { font: 400 2.5rem/1.3 "Great Vibes", cursive; }
+#envelope .open { display: inline-block !important; margin-top: 20px !important; padding: 12px 24px; border-radius: 99px; background: #5f7355; color: #fff; font: 700 .95rem "DM Sans", sans-serif; }
+</style>
+  <span class="invite">
+    <span style="font-size:2rem">🥂</span>
+    <span class="small">You're invited</span>
+    <span>to celebrate the birthday of</span>
+    <span class="name">Oluwaferanmi Stephen Anuoluwapo</span>
+    <span class="small">Tuesday, 26 January 2027</span>
+    <span>With love, from Oluwaferanmi Ajoke</span>
+    <span class="open">Open invitation</span>
+  </span>
+</button>
 <header class="part glow">
   <h1>Happy Birthday <span>Oluwaferanmi Stephen Anuoluwapo</span></h1>
   <p>Chelsea may have your heart on match day, but today it's mine. 💙</p>
