@@ -1,15 +1,106 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Birthday Wishes From Your Favourite People</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="wishes.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, My Favourite Blue</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="wishes.css">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f3eadc;color:#43342a;font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.7;text-align:center}
+nav{position:sticky;top:0;z-index:5;background:#fbf6ee;padding:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+nav a{color:#43342a;text-decoration:none;font-weight:700}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 20px}
+h1{font-size:clamp(2.6rem,9vw,5.5rem)}
+h2{font-size:clamp(1.8rem,5vw,3rem)}
+.part{padding:clamp(56px,9vw,100px) 20px}
+.alt{background:#e8dac5}
+.hero{min-height:75vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.btn{display:inline-block;background:#7a5a43;color:#fff;border:0;border-radius:99px;padding:13px 28px;font:700 1rem "Nunito Sans",sans-serif;cursor:pointer;text-decoration:none}
+.box{max-width:640px;margin:0 auto;background:#fbf6ee;border-radius:18px;padding:28px;white-space:pre-line}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px;margin:0 auto}
+.time{background:#fbf6ee;border-radius:14px;padding:16px;min-width:90px}
+.time b{display:block;font:600 2.2rem Fraunces,serif}
+figure{margin:0;background:#fbf6ee;padding:10px;border-radius:10px;width:min(100%,260px)}
+figure img,.empty{width:100%;aspect-ratio:4/5;object-fit:cover;display:grid;place-items:center;background:#d9c6aa;border-radius:6px}
+#surprise{margin-top:24px}
+.bw{background:#f3eadc;color:#43342a}
+.bw-intro{color:#6b5646}
+.bw-card,.bw-dialog{color:#43342a;--paper:#fbf6ee!important;box-shadow:0 8px 24px rgb(90 65 40/.15)}
+.bw-avatar,.bw-nav button{background:#7a5a43}
+</style>
 </head>
-<body style="margin:0">
-  <!-- Copy this one line to where you want the section on your site -->
-  <section id="birthday-wishes"></section>
-  <script src="wishes.js"></script>
+<body>
+<nav><a href="#home">Kick-off</a><a href="#message">Love note</a><a href="#story">Our story</a><a href="#gallery">Highlights</a><a href="#birthday-wishes">Wishes</a><a href="#gift">Surprise</a></nav>
+
+<header class="part hero" id="home">
+  <h1>Happy Birthday, <span id="name"></span> 💙</h1>
+  <p>Chelsea may have your heart on match day, but I'm claiming it today.</p>
+  <a class="btn" href="#message">Kick off</a>
+  <p><button class="btn" id="music" type="button">Play music</button></p>
+</header>
+
+<section class="part alt"><h2>Countdown to kick-off</h2><div class="row" id="count"></div></section>
+<section class="part" id="message"><h2>A love note (no VAR needed)</h2><div class="box" id="letter"></div></section>
+<section class="part alt" id="story"><h2>Our story, the best season yet</h2><div class="row" id="moments"></div></section>
+<section class="part" id="gallery"><h2>Match highlights (us)</h2><div class="row" id="photos"></div></section>
+<section id="birthday-wishes"></section>
+<section class="part alt" id="gift"><h2>Stoppage time</h2>
+  <button class="btn" type="button" id="open">Tap for your surprise</button>
+  <div class="box" id="surprise" hidden></div>
+</section>
+
+<script>
+/* ===== CHANGE YOUR DETAILS HERE ===== */
+const site = {
+  name: "My Love",
+  birthday: "",            // like "2027-01-15" (year-month-day)
+  letter: `Happy birthday, handsome!\n\nI know Chelsea can test your patience, so here's something that's always on your side: me.\n\nYou're my favourite notification, my best hug and the only person I'd share my snacks with (some of them). I love you today, tomorrow and through every extra time.`,
+  story: [
+    ["The first whistle", "The day you walked into my life. I didn't know I'd just made my best signing."],
+    ["Top moment", "All those times you made me laugh until I forgot why I was upset."],
+    ["Full time? Never", "I'm not going anywhere. You're stuck with me, champ."]
+  ],
+  photos: ["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg"],
+  music: "music.mp3",
+  surprise: `GOAL! 💙 You've won a lifetime supply of kisses. No refunds, no transfers.`
+};
+/* ===== NO NEED TO CHANGE BELOW ===== */
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
+$("name").textContent = site.name;
+$("letter").textContent = site.letter;
+$("surprise").textContent = site.surprise;
+site.story.forEach(([title, text]) => {
+  const card = el("div", "", "box"); card.style.width = "260px";
+  card.append(el("h3", title), el("p", text)); $("moments").append(card);
+});
+site.photos.forEach(file => {
+  const fig = el("figure"), img = el("img");
+  img.src = file; img.alt = "A favourite memory";
+  img.onerror = () => img.replaceWith(el("div", "Add " + file, "empty"));
+  fig.append(img); $("photos").append(fig);
+});
+function tick() {
+  const box = $("count");
+  if (!site.birthday) return box.replaceChildren(el("p", "The big day is coming soon."));
+  const left = new Date(site.birthday + "T00:00:00") - new Date();
+  if (left <= 0) return box.replaceChildren(el("p", "It's your day, champ! 🎉"));
+  const s = Math.floor(left / 1000);
+  box.replaceChildren(...[["Days", s / 86400], ["Hours", s / 3600 % 24], ["Minutes", s / 60 % 60], ["Seconds", s % 60]].map(([label, n]) => {
+    const t = el("div", "", "time"); t.append(el("b", Math.floor(n)), label); return t;
+  }));
+}
+tick(); setInterval(tick, 1000);
+const song = new Audio(site.music); song.loop = true;
+$("music").onclick = () => {
+  if (!song.paused) { song.pause(); $("music").textContent = "Play music"; return; }
+  song.play().then(() => $("music").textContent = "Pause music")
+    .catch(() => $("music").textContent = "Add music.mp3 first");
+};
+$("open").onclick = () => { $("surprise").hidden = false; };
+</script>
+<script src="wishes.js"></script>
 </body>
 </html>
