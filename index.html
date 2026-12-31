@@ -30,7 +30,7 @@ figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
 figcaption{font:500 .8rem Montserrat,sans-serif;padding:8px}
 #envelope{position:fixed;inset:0;z-index:10;display:flex;overflow:auto;width:100%;border:0;padding:0;background:#f4ead5;cursor:pointer;font:600 1.3rem "Cormorant Garamond",serif}
 #envelope[hidden]{display:none}
-.invite{display:block;box-sizing:border-box;width:min(90vw,380px);margin:auto;padding:38px 22px;background:#fffdf8;color:#52664a;border:2px solid #c9ab6e;outline:1px solid #c9ab6e;outline-offset:-10px;border-radius:180px 180px 12px 12px;box-shadow:0 20px 50px rgb(90 75 40/.3)}
+.invite{display:block;box-sizing:border-box;width:min(90vw,380px);margin:auto;padding:44px 22px;background:#fffdf8;color:#52664a;border:2px solid #c9ab6e;outline:1px solid #c9ab6e;outline-offset:-10px;border-radius:180px 180px 12px 12px;box-shadow:0 20px 50px rgb(90 75 40/.3)}
 .invite span{display:block;margin:8px 0}
 .invite .small{font:500 .72rem Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .invite .name{font:400 2.5rem/1.3 "Great Vibes",cursive}
@@ -43,13 +43,12 @@ audio{max-width:100%}
 <body>
 <button id="envelope" type="button" onclick="this.hidden=true">
   <span class="invite">
-    <span style="font-size:2rem">🥂</span>
-    <span class="small">You're invited</span>
-    <span>to celebrate the birthday of</span>
+    <span style="font-size:2rem">🎁</span>
+    <span class="small">Tap to open your gift</span>
     <span class="name">Oluwaferanmi Stephen Anuoluwapo</span>
     <span class="small">Tuesday, 26 January 2027</span>
     <span>With love, from Oluwaferanmi Ajoke</span>
-    <span class="open">Open invitation</span>
+    <span class="open">Open your gift</span>
   </span>
 </button>
 
@@ -87,15 +86,40 @@ Oluwaferanmi Ajoke 🤍</div>
   <details class="card"><summary>Three 🤍</summary><p>You're a goal getter, and I love watching you go after what you want.</p></details>
 </div></section>
 
-<section class="part alt"><h2>My favourite face</h2><div class="row" id="photos"></div></section>
-
-<section class="part"><h2>You and your guys</h2><div class="row">
-  <figure><img src="femight.jpg" alt="Friends taking a mirror photo" onerror="this.parentElement.remove()"><figcaption>Squad mirror moment</figcaption></figure>
-  <figure><img src="bj.jpg" alt="Two friends taking a mirror photo" onerror="this.parentElement.remove()"><figcaption>Brothers for real</figcaption></figure>
-  <figure><img src="qudus.jpg" alt="Three friends in signed shirts" onerror="this.parentElement.remove()"><figcaption>God did! 🎓</figcaption></figure>
-  <figure><img src="friends1.jpg" alt="With friends" onerror="this.parentElement.remove()"><figcaption>Good times</figcaption></figure>
-  <figure><img src="friends2.jpg" alt="With friends" onerror="this.parentElement.remove()"><figcaption>The usual suspects</figcaption></figure>
-  <figure><img src="friends3.jpg" alt="With friends" onerror="this.parentElement.remove()"><figcaption>Never a dull moment</figcaption></figure>
+<section class="part alt"><h2>My favourite face</h2><div class="row">
+  <figure><img data-n="anu,Anu,ANU" alt="His picture"><figcaption>My favourite face</figcaption></figure>
+  <figure><img data-n="photo1" alt="His picture"><figcaption>The one I keep looking at</figcaption></figure>
+  <figure><img data-n="photo2" alt="His picture"><figcaption>My go-to person</figcaption></figure>
+  <figure><img data-n="photo3" alt="His picture"><figcaption>Handsome, as usual</figcaption></figure>
 </div></section>
 
-<section class="part alt"><h2>Birthday Wishes From Your Favourite
+<section class="part"><h2>You and your guys</h2><div class="row">
+  <figure><img data-n="femight" alt="With friends"><figcaption>Squad mirror moment</figcaption></figure>
+  <figure><img data-n="bj" alt="With friends"><figcaption>Brothers for real</figcaption></figure>
+  <figure><img data-n="qudus" alt="With friends"><figcaption>God did! 🎓</figcaption></figure>
+  <figure><img data-n="friends1" alt="With friends"><figcaption>Good times</figcaption></figure>
+  <figure><img data-n="friends2" alt="With friends"><figcaption>The usual suspects</figcaption></figure>
+  <figure><img data-n="friends3" alt="With friends"><figcaption>Never a dull moment</figcaption></figure>
+</div></section>
+
+<section class="part alt"><h2>Birthday Wishes From Your Favourite People</h2><div class="row">
+  <details class="card" open><summary>FEMIGHT</summary>
+    <p>Happy birthday, my guy! We've been together for decades, and you've been a very good childhood friend to me. Perseverance and tolerance brought us this far, because we all have our flaws.</p>
+    <p>You're fun to be with, principled, supportive, reserved, and you respect yourself deeply. I know you're working on that nonchalant side. Keep at it, open up to friends, and don't let the past hold you back.</p>
+    <p>I just want us to be happy and keep growing.</p>
+    <img data-n="femight" alt="Photo from FEMIGHT">
+  </details>
+  <details class="card" open><summary>B.J</summary>
+    <p>Happy birthday, my guy! You're someone I can trust with anything, and you're so supportive. Our ways complement each other perfectly, and you've been a giver to me too. I appreciate you.</p>
+    <img data-n="bj" alt="Photo from B.J">
+  </details>
+  <details class="card" open><summary>QUDUS</summary>
+    <p>Happy birthday! I respect your boundaries and try not to overstep. You don't easily get close to people, so I'm glad to be one of the few you're still comfortable with. I appreciate that.</p>
+    <img data-n="qudus" alt="Photo from QUDUS">
+  </details>
+</div></section>
+
+<section class="part glow"><h2>One last thing</h2>
+  <button class="btn" type="button" id="open">Tap for your surprise</button>
+  <p class="box" id="surprise" hidden>My heart, my prayers and all my love are yours. Happy birthday, Stephen. 🤍</p>
+</section>
